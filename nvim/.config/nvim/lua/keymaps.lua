@@ -9,6 +9,16 @@ vim.keymap.set({ 'n', 'x' }, 'k', function()
   return vim.v.count == 0 and 'gk' or 'k'
 end, { expr = true, silent = true, desc = 'Move up a display line' })
 
+-- Arrow keys follow wrapped display rows too, including while typing.
+vim.keymap.set({ 'n', 'x' }, '<Down>', function()
+  return vim.v.count == 0 and 'gj' or 'j'
+end, { expr = true, silent = true, desc = 'Move down a display line' })
+vim.keymap.set({ 'n', 'x' }, '<Up>', function()
+  return vim.v.count == 0 and 'gk' or 'k'
+end, { expr = true, silent = true, desc = 'Move up a display line' })
+vim.keymap.set('i', '<Down>', '<C-o>gj', { silent = true, desc = 'Move down a display line' })
+vim.keymap.set('i', '<Up>', '<C-o>gk', { silent = true, desc = 'Move up a display line' })
+
 -- Easily move between windows
 vim.keymap.set('n', '<C-h>', '<C-w>h', { silent = true, desc = 'Move focus to the left window'})
 vim.keymap.set('n', '<C-l>', '<C-w>l', { silent = true, desc = 'Move focus to the right window'})

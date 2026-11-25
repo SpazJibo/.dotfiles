@@ -166,8 +166,8 @@ ctrl + alt - p : /Users/spazjibo/.dotfiles/yabai/scripts/launch-floating.sh Podc
 # activate Foundry Virtual Tabletop (launches it if not running)
 ctrl + alt - v : open -a "Foundry Virtual Tabletop"
 
-# activate Rex Beta (launches it if not running)
-ctrl + alt - r : open -a "Rex Beta"
+# activate Rex (launches it if not running)
+ctrl + alt - r : open -a "Rex"
 
 # activate Slack (launches it if not running)
 ctrl + alt - s : open -a "Slack"

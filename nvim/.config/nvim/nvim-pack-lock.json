@@ -20,6 +20,11 @@
       "rev": "7c4faa3540d0781a28588cafbd4dd187a28ac6e3",
       "src": "https://www.github.com/lewis6991/gitsigns.nvim"
     },
+    "kanban.nvim": {
+      "rev": "bf042fcf9a7d922af8385d15e2e37b509c531f91",
+      "src": "https://github.com/arakkkkk/kanban.nvim",
+      "version": "'bf042fcf9a7d922af8385d15e2e37b509c531f91'"
+    },
     "markdown-preview.nvim": {
       "rev": "a923f5fc5ba36a3b17e289dc35dc17f66d0548ee",
       "src": "https://github.com/iamcco/markdown-preview.nvim"

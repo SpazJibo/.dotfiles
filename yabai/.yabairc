@@ -90,8 +90,8 @@ yabai -m signal --add event=window_created app="^Notes$" \
     action="/Users/spazjibo/.dotfiles/yabai/scripts/route-notes.sh \$YABAI_WINDOW_ID"
 
 # Rex Beta uses Desktop 2. Tile all windows, including Settings, without zoom.
-yabai -m rule --add app="^Rex Beta$" space=2
-yabai -m signal --add label=rex-tile event=window_created app="^Rex Beta$" \
+yabai -m rule --add app="^Rex( Beta)?$" space=2
+yabai -m signal --add label=rex-tile event=window_created app="^Rex( Beta)?$" \
     action="yabai -m window \$YABAI_WINDOW_ID --space 2; yabai -m space --focus 2; yabai -m window --focus \$YABAI_WINDOW_ID"
 
 # System Settings
@@ -114,6 +114,9 @@ yabai -m rule --add app="^Finder$" manage=off
 
 # Screen Sharing (launched by Finder's vnc:// "Connect to Server"): float
 yabai -m rule --add app="^Screen Sharing$" manage=off
+
+# iPhone Mirroring: float instead of tiling
+yabai -m rule --add app="^iPhone Mirroring$" manage=off
 
 # FaceTime: float instead of tiling
 yabai -m rule --add app="^FaceTime$" manage=off
