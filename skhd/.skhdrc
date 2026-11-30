@@ -151,8 +151,8 @@
 # cmd + shift - g : activate Ghostty (launches it if not running)
 ctrl + alt - g : open -a Ghostty
 
-# activate Safari (launches it if not running)
-ctrl + alt - b : open -a "Safari"
+# activate Google Chrome (launches it if not running)
+ctrl + alt - b : open -a "Google Chrome"
 
 # activate Google Chrome (launches it if not running)
 ctrl + alt - c : open -a "Google Chrome"
