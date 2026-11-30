@@ -4,7 +4,7 @@
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
 [user]
-	name = Curtis Allen Gibeaut Jr.
+	name = SpazJibo
 	email = curtis@jibostudio.com
 [core]
 	longpaths = true
