@@ -178,6 +178,9 @@ ctrl + alt - o : open -a "Obsidian"
 # activate Apple Notes (launches it if not running)
 ctrl + alt - n : open -a "Notes"
 
+# activate Discord (launches it if not running)
+ctrl + alt - d : open -a "Discord"
+
 # ############################################################### #
 # MOVE WINDOWS BETWEEN DISPLAYS                                    #
 # ############################################################### #

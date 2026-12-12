@@ -22,7 +22,7 @@ yabai -m config                                 \
     window_placement             second_child   \
     window_insertion_point       focused        \
     window_zoom_persist          on             \
-    window_shadow                off             \
+    window_shadow                off            \
     skip_window_focus_animation  off            \
     window_animation_duration    0.0            \
     window_animation_easing      ease_out_circ  \
@@ -35,10 +35,10 @@ yabai -m config                                 \
     split_type                   auto           \
     auto_balance                 off            \
     top_padding                  12            \
-    bottom_padding               12             \
-    left_padding                 12             \
-    right_padding                12             \
-    window_gap                   12             \
+    bottom_padding               12            \
+    left_padding                 12            \
+    right_padding                12            \
+    window_gap                   12            \
     layout                       bsp            \
     mouse_modifier               fn             \
     mouse_action1                move           \
@@ -50,15 +50,6 @@ yabai -m space 1 --layout stack
 
 # Default apps go to space 1, stacked
 yabai -m rule --add app="^.*$" space=1
-
-# Ghostty gets its own space and manages its own layout there
-yabai -m rule --add app="^Ghostty$" space=2
-
-# When Ghostty's window is created (e.g. cold launch via skhd), jump to it
-# and zoom it to fill space 2 — otherwise the first launch leaves focus
-# behind since the window doesn't exist yet when the launch command fires.
-yabai -m signal --add event=window_created app="^Ghostty$" \
-    action="/Users/spazjibo/.dotfiles/yabai/scripts/route-zoom-to-space.sh \$YABAI_WINDOW_ID 2"
 
 # Apple Music: float instead of tiling, wherever it's launched from
 yabai -m rule --add app="^Music$" manage=off
@@ -73,22 +64,6 @@ yabai -m rule --add app="^Podcasts$" manage=off
 yabai -m signal --add event=window_created app="^Podcasts$" \
     action="/Users/spazjibo/.dotfiles/yabai/scripts/route-floating.sh Podcasts \$YABAI_WINDOW_ID"
 
-# Obsidian gets its own space (Desktop 3) and manages its own layout there
-yabai -m rule --add app="^Obsidian$" space=3
-
-# When Obsidian's window is created (e.g. cold launch via skhd), jump to it
-# immediately — otherwise the first launch leaves focus behind since the
-# window doesn't exist yet when the launch command fires.
-yabai -m signal --add event=window_created app="^Obsidian$" \
-    action="yabai -m space --focus 3; yabai -m window --focus \$YABAI_WINDOW_ID"
-
-# Apple Notes: space depends on monitor setup (Kamvas Pro 19 attached vs
-# not), so it can't be a static `rule --add ... space=N`. Route it via a
-# signal that calls out to a helper script instead — see
-# scripts/route-notes.sh for the logic.
-yabai -m signal --add event=window_created app="^Notes$" \
-    action="/Users/spazjibo/.dotfiles/yabai/scripts/route-notes.sh \$YABAI_WINDOW_ID"
-
 # Rex Beta uses Desktop 2. Tile all windows, including Settings, without zoom.
 yabai -m rule --add app="^Rex( Beta)?$" space=2
 yabai -m signal --add label=rex-tile event=window_created app="^Rex( Beta)?$" \
@@ -99,13 +74,13 @@ yabai -m rule --add app="^System Settings$" manage=off
 
 # Generic: whenever a new window is created for an app WITHOUT its own
 # dedicated signal above, jump focus to its space and to the window itself.
-# The exclusion of apps with dedicated signals (Ghostty, Music, Podcasts,
-# Obsidian, Notes) lives inside generic-focus-follow.sh, not in this
-# pattern — yabai's app= matching has no negative-lookahead support, so
-# matching everything here and bailing out early in the script for those
-# apps is the only way to avoid racing their dedicated signal (which can
-# win and snap focus back to wherever the catch-all rule initially placed
-# the window, usually Desktop 1).
+# The exclusion of apps with dedicated signals (Music, Podcasts, Rex Beta)
+# lives inside generic-focus-follow.sh, not in this pattern — yabai's app=
+# matching has no negative-lookahead support, so matching everything here
+# and bailing out early in the script for those apps is the only way to
+# avoid racing their dedicated signal (which can win and snap focus back
+# to wherever the catch-all rule initially placed the window, usually
+# Desktop 1).
 yabai -m signal --add event=window_created \
     action="/Users/spazjibo/.dotfiles/yabai/scripts/generic-focus-follow.sh \$YABAI_WINDOW_ID"
 
