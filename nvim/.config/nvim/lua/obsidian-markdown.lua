@@ -48,6 +48,26 @@ require('obsidian').setup({
 })
 
 require('render-markdown').setup({})
+
+-- This Snacks revision predates Rex detection. Register its Kitty capabilities
+-- through the plugin API, without impersonating Ghostty or forcing other terminals.
+-- Rex clients can live on another machine: transmit bytes, not server-local paths.
+local image_terminal = require('snacks.image.terminal')
+local has_rex = false
+for _, env in ipairs(image_terminal.envs()) do
+  if env.name == 'rex' then has_rex = true end
+end
+if not has_rex then
+  table.insert(image_terminal.envs(), 1, {
+    name = 'rex',
+    terminal = 'rex',
+    env = { TERM_PROGRAM = '^rex$', TERM = '^xterm%-rex$' },
+    supported = true,
+    placeholders = true,
+    remote = true,
+  })
+end
+
 require('snacks').setup({
   image = {
     enabled = true,

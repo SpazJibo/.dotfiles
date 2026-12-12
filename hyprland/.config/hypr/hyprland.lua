@@ -10,6 +10,9 @@ dofile((os.getenv("OMARCHY_PATH") or "/usr/share/omarchy") .. "/default/hypr/boo
 -- keeping core window-manager bindings:
 -- omarchy_preinstalled_bindings = false
 
+-- Use the local SpazArchy startup cover while retaining upstream autostart.
+require("hypr.spazarchy-autostart")
+
 -- Load Omarchy defaults.
 require("default.hypr.omarchy")
 

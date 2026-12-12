@@ -1,0 +1,63 @@
+name: dade
+description: DADE midnight violet and crimson
+colors:
+  background: "#140D1D"
+  ui_text: "#E7D9F0"
+  ui_primary: "#A855F7"
+  ui_accent: "#A855F7"
+  ui_border: "#A98DB9"
+  ui_label: "#CD8CFF"
+  ui_ok: "#85CFA5"
+  ui_warn: "#DC143C"
+  ui_error: "#DC143C"
+  ui_tool: "#76CDDE"
+  ui_thinking: "#A98DB9"
+  banner_border: "#A98DB9"
+  banner_title: "#CD8CFF"
+  banner_accent: "#A855F7"
+  banner_dim: "#A98DB9"
+  banner_text: "#E7D9F0"
+  prompt: "#FFF0FA"
+  input_rule: "#A98DB9"
+  response_border: "#A855F7"
+  shell_dollar: "#8D84F5"
+  selection_bg: "#4B204D"
+  session_label: "#A855F7"
+  session_border: "#A98DB9"
+  status_bar_bg: "#100A18"
+  status_bar_text: "#E7D9F0"
+  status_bar_strong: "#A855F7"
+  status_bar_dim: "#A98DB9"
+  status_bar_good: "#85CFA5"
+  status_bar_warn: "#DC143C"
+  status_bar_bad: "#DC143C"
+  status_bar_critical: "#FF4566"
+  voice_status_bg: "#100A18"
+  completion_menu_bg: "#21142B"
+  completion_menu_current_bg: "#4B204D"
+  completion_menu_meta_bg: "#21142B"
+  completion_menu_meta_current_bg: "#4B204D"
+  diff_added: "#173227"
+  diff_removed: "#320e22"
+  diff_added_word: "#85CFA5"
+  diff_removed_word: "#DC143C"
+  syntax_string: "#85CFA5"
+  syntax_number: "#F4B860"
+  syntax_keyword: "#A855F7"
+  syntax_comment: "#A98DB9"
+branding:
+  icon: "✦"
+  goodbye: "DADE offline. ✦"
+  agent_name: DADE
+  welcome: "Welcome to DADE! Type your message or /help for commands."
+  response_label: "✦ DADE"
+  prompt_symbol: "❯"
+  help_header: "✦ DADE Commands"
+# Six-row DADE banner in the existing violet/crimson palette.
+banner_logo: |
+  [bold #CD8CFF]██████╗  █████╗ ██████╗ ███████╗[/]
+  [bold #CD8CFF]██╔══██╗██╔══██╗██╔══██╗██╔════╝[/]
+  [#A855F7]██║  ██║███████║██║  ██║█████╗  [/]
+  [#A855F7]██║  ██║██╔══██║██║  ██║██╔══╝  [/]
+  [#FF4566]██████╔╝██║  ██║██████╔╝███████╗[/]
+  [#FF4566]╚═════╝ ╚═╝  ╚═╝╚═════╝ ╚══════╝[/]
